@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400"><defs>
+<filter id="tex" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="warp"/>
+  <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="w"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="g"/>
+  <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.92  0 0 0 -26 8.3" result="light"/>
+  <feComposite in="light" in2="w" operator="in" result="lightIn"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="1" seed="2" result="g2"/>
+  <feColorMatrix in="g2" type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 16 -11.2" result="dark"/>
+  <feComposite in="dark" in2="w" operator="in" result="darkIn"/>
+  <feMerge><feMergeNode in="w"/><feMergeNode in="darkIn"/><feMergeNode in="lightIn"/></feMerge>
+</filter>
+
+</defs><g filter="url(#tex)"><ellipse cx="100" cy="160" rx="75" ry="7" fill="#7a5a46" opacity="0.13"/><ellipse cx="100" cy="140" rx="78" ry="24" fill="#f4ecdf" stroke="#3d5a80" stroke-width="4"/><ellipse cx="100" cy="138" rx="60" ry="16" fill="#ece0cd"/><ellipse cx="78" cy="118" rx="32" ry="26.24" fill="#dfa66a"/><ellipse cx="78" cy="116" rx="28" ry="21.24" fill="#e9b97e"/><ellipse cx="64" cy="110" rx="4" ry="3" fill="#e7798a" transform="rotate(-98 64 110)"/><ellipse cx="86" cy="106" rx="4" ry="3" fill="#d8413a" transform="rotate(56 86 106)"/><ellipse cx="92" cy="124" rx="4" ry="3" fill="#e7798a" transform="rotate(98 92 124)"/><ellipse cx="72" cy="128" rx="4" ry="3" fill="#f2b6be" transform="rotate(-42 72 128)"/><ellipse cx="60" cy="124" rx="4" ry="3" fill="#d8413a" transform="rotate(-126 60 124)"/><ellipse cx="82" cy="117" rx="4" ry="3" fill="#f2b6be" transform="rotate(28 82 117)"/><ellipse cx="124" cy="104" rx="34" ry="27.88" fill="#dfa66a"/><ellipse cx="124" cy="102" rx="30" ry="22.88" fill="#e9b97e"/><ellipse cx="110" cy="96" rx="4" ry="3" fill="#e7798a" transform="rotate(-98 110 96)"/><ellipse cx="132" cy="92" rx="4" ry="3" fill="#d8413a" transform="rotate(56 132 92)"/><ellipse cx="138" cy="110" rx="4" ry="3" fill="#e7798a" transform="rotate(98 138 110)"/><ellipse cx="118" cy="114" rx="4" ry="3" fill="#f2b6be" transform="rotate(-42 118 114)"/><ellipse cx="106" cy="110" rx="4" ry="3" fill="#d8413a" transform="rotate(-126 106 110)"/><ellipse cx="128" cy="103" rx="4" ry="3" fill="#f2b6be" transform="rotate(28 128 103)"/></g></svg>

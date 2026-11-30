@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="400" height="400"><defs>
+<filter id="tex" x="-10%" y="-10%" width="120%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="warp"/>
+  <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="w"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="g"/>
+  <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.92  0 0 0 -26 8.3" result="light"/>
+  <feComposite in="light" in2="w" operator="in" result="lightIn"/>
+  <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="1" seed="2" result="g2"/>
+  <feColorMatrix in="g2" type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 16 -11.2" result="dark"/>
+  <feComposite in="dark" in2="w" operator="in" result="darkIn"/>
+  <feMerge><feMergeNode in="w"/><feMergeNode in="darkIn"/><feMergeNode in="lightIn"/></feMerge>
+</filter>
+
+</defs><g filter="url(#tex)"><ellipse cx="100" cy="168" rx="70" ry="7" fill="#7a5a46" opacity="0.13"/><g transform="translate(148 112) rotate(25)"><rect x="-14" y="-30" width="28" height="44" rx="10" fill="#d99a52"/><rect x="-10" y="-26" width="20" height="36" rx="8" fill="#f3dfb4"/></g><path d="M34 98 L166 98 Q162 160 100 164 Q38 160 34 98Z" fill="#f4ecdf"/><path d="M34 98 L166 98" stroke="#3d5a80" stroke-width="6"/><ellipse cx="100" cy="98" rx="66" ry="13" fill="#3d5a80"/><ellipse cx="100" cy="98" rx="60" ry="10" fill="#d4513a"/><path d="M74 98 Q100 92 126 98" stroke="#f3e0c8" stroke-width="2.5" fill="none"/><ellipse cx="92" cy="96" rx="7" ry="3.5" fill="#5f8f4e" transform="rotate(-20 92 96)"/><ellipse cx="104" cy="95" rx="7" ry="3.5" fill="#7aa65a" transform="rotate(25 104 95)"/><path d="M50 124 Q100 136 150 124" stroke="#3d5a80" stroke-width="3" fill="none" opacity="0.6"/></g></svg>
