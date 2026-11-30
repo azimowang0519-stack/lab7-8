@@ -79,8 +79,62 @@ tourList.addEventListener("click", event => {
 tourList.innerHTML = items.map(cardHTML).join("");
 
 // PART D: FILTER AND SEARCH
-// - Two state variables: activeCategory and query.
-// - One update() function: filter the items, draw them, update #count.
-// - Category buttons (.filter-btn) set activeCategory, move is-active and aria-pressed.
-// - #searchBox (input event) sets query. Ignore capital letters.
-// - #count shows "Showing 3 of 8 items". If nothing matches, show a message.
+let activeCategory = "All";
+let query = "";
+const count = document.querySelector("#count");
+
+function renderItems(list) {
+  if (list.length === 0) {
+    tourList.innerHTML = `<p class="col-12 no-results">No items match your search. Try another word or category.</p>`;
+  } else {
+    tourList.innerHTML = list.map(cardHTML).join("");
+  }
+  count.textContent = `Showing ${list.length} of ${items.length} items`;
+}
+
+function update() {
+  const shown = items.filter(item =>
+    (activeCategory === "All" || item.category === activeCategory) &&
+    (item.title + " " + item.note).toLowerCase().includes(query)
+  );
+  renderItems(shown);
+}
+
+update();
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+filterButtons.forEach(btn => {
+  const category = btn.dataset.category;
+  const total = category === "All"
+    ? items.length
+    : items.filter(item => item.category === category).length;
+  btn.textContent = `${category} (${total})`;
+});
+
+filterButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeCategory = btn.dataset.category;
+    filterButtons.forEach(b => {
+      const isActive = b === btn;
+      b.classList.toggle("is-active", isActive);
+      b.setAttribute("aria-pressed", isActive);
+    });
+    update();
+  });
+});
+
+const searchBox = document.querySelector("#searchBox");
+
+searchBox.addEventListener("input", event => {
+  query = event.target.value.trim().toLowerCase();
+  update();
+});
+
+searchBox.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    searchBox.value = "";
+    query = "";
+    update();
+  }
+});
