@@ -7,6 +7,8 @@
   <link rel="stylesheet" href="css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/bootstrap.bundle.min.js"></script>
+   <!-- defer runs your scripts after the page is ready. data.js must come before main.js -->
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -39,7 +41,7 @@
 
     <p id="count" role="status" aria-live="polite"></p>
     <p>Saved: <span id="savedCount">0</span></p>
-
+    <!-- JavaScript draws the cards here. Leave this container empty. -->
     <div class="row g-4" id="tourList"></div>
 
   </main>
@@ -48,7 +50,7 @@
     <img src="images/logo.svg" alt="" class="footer-logo">
     <p class="footer-name">Berry Corner Café</p>
     <p>Inside the UTM Library, 3359 Mississauga Rd, Mississauga, ON</p>
-    <p>Open Monday to Friday, 8 am to 6 pm</p>
+    <p>Open Tuesday to Sunday, 8 am to 6 pm</p>
     <p class="footer-small">© 2026 Berry Corner Café. CCT360 Lab7-8.</p>
   </footer>
 

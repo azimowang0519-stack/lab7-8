@@ -1,7 +1,9 @@
 // PART E: CONTACT FORM VALIDATION (contact.html)
+
 const form = document.querySelector("#contactForm");
 const confirmBox = document.querySelector("#confirmBox");
 
+// A clear "missing" message for each field
 const missingMessages = {
   firstName: "Please enter your first name.",
   email: "Please enter your email address.",
@@ -9,16 +11,19 @@ const missingMessages = {
   consent: "Please tick this box so we can contact you."
 };
 
+// Show an error under one field
 function showError(input, message) {
   input.classList.add("is-invalid");
   document.querySelector(`#${input.id}Feedback`).textContent = message;
 }
 
+// Remove the error from one field
 function clearError(input) {
   input.classList.remove("is-invalid");
   document.querySelector(`#${input.id}Feedback`).textContent = "";
 }
 
+// Check one field and return true if it is fine
 function checkField(input) {
   clearError(input);
   const isEmpty = input.type === "checkbox" ? !input.checked : input.value.trim() === "";
@@ -37,6 +42,7 @@ function checkField(input) {
   return true;
 }
 
+// On submit: check every required field
 form.addEventListener("submit", event => {
   event.preventDefault();
   confirmBox.classList.add("d-none");
@@ -57,6 +63,7 @@ form.addEventListener("submit", event => {
   form.reset();
 });
 
+// Clear an error as soon as the visitor fixes the field
 form.addEventListener("input", event => {
   if (event.target.classList.contains("is-invalid")) {
     checkField(event.target);

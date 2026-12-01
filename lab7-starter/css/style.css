@@ -1,6 +1,213 @@
+@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600&family=Jost:wght@400;500&display=swap");
+
 .is-saved {
   outline: 3px solid var(--bs-primary-border);
 }
 .filter-btn.is-active {
   outline: 3px solid var(--bs-primary-border);
+}
+
+:root {
+  --berry: #d8463c;
+  --berry-dark: #b8342b;
+  --leaf: #5f8f4e;
+  --page-bg: #fbf3e8;
+  --card-bg: #ffffff;
+  --soft-bg: #fcebe0;
+  --text: #4a3a35;
+  --text-soft: #8a6f65;
+  --line: #efdcce;
+
+  --bs-bg-body: var(--page-bg);
+  --bs-fg-body: var(--text);
+  --bs-border-color: var(--line);
+  --bs-primary-bg: var(--berry);
+  --bs-primary-contrast: #ffffff;
+  --bs-primary-border: #f2a8a1;
+  --bs-secondary-bg-subtle: var(--card-bg);
+  --bs-secondary-fg: #6b5048;
+  --bs-body-font-family: "Jost", system-ui, sans-serif;
+}
+
+[data-bs-theme="dark"] {
+  --page-bg: #2a1f1d;
+  --card-bg: #3a2b28;
+  --soft-bg: #4a3531;
+  --text: #f6e9df;
+  --text-soft: #d9bfb3;
+  --line: #4d3a35;
+  --leaf: #a9d494;
+  --bs-primary-border: #f08a80;
+  --bs-secondary-fg: #f6e9df;
+}
+
+#pageTitle {
+  font-family: "Great Vibes", cursive;
+  font-size: 3.4rem;
+  color: var(--berry);
+  margin: 0;
+}
+
+header .btn-subtle,
+#noteBtn,
+.filter-btn {
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 6px rgba(120, 60, 40, 0.12);
+  text-decoration: none;
+}
+
+#note {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.35rem;
+  font-style: italic;
+}
+
+#searchBox {
+  border-radius: 999px;
+  border-color: var(--line);
+  background-color: var(--card-bg);
+}
+
+#count,
+#savedCount {
+  font-weight: 500;
+}
+
+.menu-card {
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background-color: var(--card-bg);
+  box-shadow: 0 6px 18px rgba(120, 60, 40, 0.10);
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+}
+
+.item-img {
+  width: 100%;
+  height: 210px;
+  object-fit: contain;
+  background-color: var(--soft-bg);
+  border-radius: 1rem;
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.menu-card .card-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.item-note {
+  font-size: 0.9rem;
+  color: var(--text-soft);
+  margin-bottom: 0.5rem;
+}
+
+.item-meta {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.item-category {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--leaf);
+  border: 1px solid var(--leaf);
+  border-radius: 999px;
+  padding: 0.1rem 0.7rem;
+}
+
+.item-price {
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--berry);
+}
+
+.save-btn {
+  align-self: center;
+  min-width: 7rem;
+  border-radius: 999px;
+  letter-spacing: 0.08em;
+}
+
+.save-btn.is-saved {
+  --bs-btn-bg: var(--soft-bg);
+  --bs-btn-color: var(--berry);
+}
+
+.no-results {
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  padding: 2rem 0;
+}
+
+#contactForm {
+  background-color: var(--card-bg);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  box-shadow: 0 6px 18px rgba(120, 60, 40, 0.10);
+}
+
+#contactForm button[type="submit"] {
+  border-radius: 999px;
+  padding: 0.5rem 2rem;
+  letter-spacing: 0.08em;
+}
+
+#confirmBox {
+  max-width: 700px;
+  padding: 1rem 1.5rem;
+  border-radius: 1rem;
+  background-color: #e9f3e3;
+  color: #2f5a24;
+  font-weight: 500;
+}
+
+.site-footer {
+  text-align: center;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  color: var(--text-soft);
+}
+
+.site-footer p {
+  margin-bottom: 0.25rem;
+}
+
+.footer-logo {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 0.5rem;
+}
+
+.footer-name {
+  font-family: "Great Vibes", cursive;
+  font-size: 2rem;
+  color: var(--berry);
+}
+
+.footer-small {
+  font-size: 0.8rem;
+  margin-top: 0.75rem;
+}
+
+[data-bs-theme="dark"] #pageTitle,
+[data-bs-theme="dark"] .item-price,
+[data-bs-theme="dark"] .footer-name {
+  color: #ff9d93;
 }

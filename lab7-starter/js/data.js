@@ -1,8 +1,5 @@
-// STEP 1 (Part C): Campus Cafe items.
-// Make an array called items with 8 or more objects.
-// Each object has: id, title, category, price (a number).
-// Use the categories exactly as written on the buttons: Drinks, Snacks, Meals.
-// At least one item must have a price of 0.
+// STEP 1 (Part C): Berry Corner Cafe items.
+// I also added image and note (what is inside) so each card looks nicer.
 const items = [
   { id: 1, title: "Strawberry Latte", category: "Drinks", price: 6, image: "images/strawberry-latte.svg", note: "Espresso, steamed milk and strawberry syrup" },
   { id: 2, title: "Matcha Berry Latte", category: "Drinks", price: 7, image: "images/matcha-berry-latte.svg", note: "Matcha, milk and strawberry purée" },
